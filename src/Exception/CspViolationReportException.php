@@ -4,7 +4,7 @@ namespace Bretto36\CspReporting\Exception;
 
 class CspViolationReportException extends \Exception
 {
-    public function __construct(protected array $data, $message = 'CSP Violation Report Exception', $code = 0, \Throwable $previous = null)
+    public function __construct(protected array $data, $message = 'CSP Violation Report Exception', $code = 0, ?\Throwable $previous = null)
     {
         parent::__construct($message, $code, $previous);
     }
