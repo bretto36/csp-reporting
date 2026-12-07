@@ -3,9 +3,8 @@
 return [
     'enabled' => env('CSP_REPORTING_ENABLED', false),
 
-    'uri' => env('CSP_REPORTING_URI', '/csp-report'),
-
     'route' => [
+        'uri'        => env('CSP_REPORTING_URI', '/report'),
         'prefix'     => 'csp-reporting',
         'middleware' => ['web'],
     ],

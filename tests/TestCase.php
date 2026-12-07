@@ -8,4 +8,10 @@ class TestCase extends \Orchestra\Testbench\TestCase
     {
         return ['Bretto36\CspReporting\ServiceProvider'];
     }
+
+    protected function defineEnvironment($app): void
+    {
+        $app['config']->set('app.key', 'base64:' . base64_encode(str_repeat('a', 32)));
+        $app['config']->set('csp-reporting.enabled', true);
+    }
 }

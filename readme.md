@@ -27,9 +27,10 @@ This project is a Content Security Policy (CSP) Reporting engine built to work w
     CSP_REPORTING_URI=/different-path
     ```
    
-   If you'd like to customise the route prefix or middleware you can do so in the configuration file.
+   If you'd like to customise the route uri, prefix or middleware you can do so in the configuration file.
     ```php
    'route' => [
+       'uri'        => env('CSP_REPORTING_URI', '/report'), // Alter this to a different path
        'prefix'     => 'csp-reporting', // Alter this to a different prefix
        'middleware' => ['web'], // Change the middleware you want to use
    ],
@@ -83,8 +84,8 @@ The configuration file is located at `config/csp-reporting.php`. You can customi
 ```php
 return [
     'enabled' => env('CSP_REPORTING_ENABLED', false),
-    'uri' => env('CSP_REPORTING_URI', '/csp-report'),
     'route' => [
+        'uri'        => env('CSP_REPORTING_URI', '/report'),
         'prefix'     => 'csp-reporting',
         'middleware' => ['web'],
     ],
